@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonElasticache.Core.Extensions;
+using AmazonElasticache.Core.Models;
+
+namespace AmazonElasticache.Models;
+
+public record BatchApplyUpdateActionMessage
+{
+    /// <summary>
+    /// The replication group IDs
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ReplicationGroupIds")]
+    public IReadOnlyList<string>? ReplicationGroupIds { get; init; }
+
+    /// <summary>
+    /// The cache cluster IDs
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("CacheClusterIds")]
+    public IReadOnlyList<string>? CacheClusterIds { get; init; }
+
+    /// <summary>
+    /// The unique ID of the service update
+    /// </summary>
+    [JsonPropertyName("ServiceUpdateName")]
+    public required string ServiceUpdateName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(BatchApplyUpdateActionMessage? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ReplicationGroupIds.ValueEquals(other.ReplicationGroupIds)
+            && CacheClusterIds.ValueEquals(other.CacheClusterIds)
+            && ServiceUpdateName.ValueEquals(other.ServiceUpdateName)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ReplicationGroupIds);
+        hash.AddValue(CacheClusterIds);
+        hash.AddValue(ServiceUpdateName);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}

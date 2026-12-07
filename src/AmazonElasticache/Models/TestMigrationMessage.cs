@@ -1,0 +1,57 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonElasticache.Core.Extensions;
+using AmazonElasticache.Core.Models;
+
+namespace AmazonElasticache.Models;
+
+public record TestMigrationMessage
+{
+    /// <summary>
+    /// The ID of the replication group to which data is to be migrated.
+    /// </summary>
+    [JsonPropertyName("ReplicationGroupId")]
+    public required string ReplicationGroupId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// List of endpoints from which data should be migrated. List should have only one element.
+    /// </summary>
+    [JsonPropertyName("CustomerNodeEndpointList")]
+    public required IReadOnlyList<CustomerNodeEndpoint> CustomerNodeEndpointList
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TestMigrationMessage? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ReplicationGroupId.ValueEquals(other.ReplicationGroupId)
+            && CustomerNodeEndpointList.ValueEquals(other.CustomerNodeEndpointList)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ReplicationGroupId);
+        hash.AddValue(CustomerNodeEndpointList);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
