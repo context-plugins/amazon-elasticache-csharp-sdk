@@ -22,8 +22,9 @@ public record DataStorage
     /// <summary>
     /// The unit that the storage is measured in, in GB.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Unit")]
-    public string Unit { get; } = "GB";
+    public string Unit { get; private init; } = "GB";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

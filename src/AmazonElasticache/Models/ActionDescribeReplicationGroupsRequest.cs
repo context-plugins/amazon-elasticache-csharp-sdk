@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeReplicationGroupsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeReplicationGroups";
+    public string Action { get; private init; } = "DescribeReplicationGroups";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The identifier for the replication group to be described. This parameter is not case sensitive. If you do not specify this parameter, information about all replication groups is returned.

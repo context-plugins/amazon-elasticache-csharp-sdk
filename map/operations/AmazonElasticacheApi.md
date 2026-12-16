@@ -12,6 +12,7 @@ Accessor: `client.AmazonElasticacheApi` · Source: `src/AmazonElasticache/Api/Am
 - **Signature**: `CreateCacheCluster(CreateCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateCacheClusterError>> CreateCacheClusterAsResult(CreateCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCacheClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AmazonElasticacheApi` · Source: `src/AmazonElasticache/Api/Am
 - **Signature**: `CreateReplicationGroup(CreateReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateReplicationGroupError>> CreateReplicationGroupAsResult(CreateReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AmazonElasticacheApi` · Source: `src/AmazonElasticache/Api/Am
 - **Signature**: `DeleteCacheCluster(DeleteCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCacheClusterError>> DeleteCacheClusterAsResult(DeleteCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCacheClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AmazonElasticacheApi` · Source: `src/AmazonElasticache/Api/Am
 - **Signature**: `DescribeCacheClusters(DescribeCacheClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCacheClustersError>> DescribeCacheClustersAsResult(DescribeCacheClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCacheClustersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.AmazonElasticacheApi` · Source: `src/AmazonElasticache/Api/Am
 - **Signature**: `DescribeReplicationGroups(DescribeReplicationGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationGroupsError>> DescribeReplicationGroupsAsResult(DescribeReplicationGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

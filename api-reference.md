@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<CreateCacheClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonElasticacheApi.CreateCacheClusterAsResult(new CreateCacheClusterRequest
+{
+    Body = new ActionCreateCacheClusterRequest { CacheClusterId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<CreateCacheClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateCacheClusterError](src/AmazonElasticache/Errors/CreateCacheClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCacheClusterError&gt;&gt; CreateCacheClusterAsResult(CreateCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -123,6 +148,33 @@ catch (ApiException<CreateReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonElasticacheApi.CreateReplicationGroupAsResult(new CreateReplicationGroupRequest
+{
+    Body = new ActionCreateReplicationGroupRequest
+    {
+        ReplicationGroupId = "some example string",
+        ReplicationGroupDescription = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -141,6 +193,8 @@ catch (ApiException<CreateReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationGroupError](src/AmazonElasticache/Errors/CreateReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationGroupError&gt;&gt; CreateReplicationGroupAsResult(CreateReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -191,6 +245,29 @@ catch (ApiException<DeleteCacheClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonElasticacheApi.DeleteCacheClusterAsResult(new DeleteCacheClusterRequest
+{
+    Body = new ActionDeleteCacheClusterRequest { CacheClusterId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -209,6 +286,8 @@ catch (ApiException<DeleteCacheClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteCacheClusterError](src/AmazonElasticache/Errors/DeleteCacheClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCacheClusterError&gt;&gt; DeleteCacheClusterAsResult(DeleteCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -259,6 +338,29 @@ catch (ApiException<DescribeCacheClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonElasticacheApi.DescribeCacheClustersAsResult(new DescribeCacheClustersRequest
+{
+    Body = new ActionDescribeCacheClustersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -277,6 +379,8 @@ catch (ApiException<DescribeCacheClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeCacheClustersError](src/AmazonElasticache/Errors/DescribeCacheClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCacheClustersError&gt;&gt; DescribeCacheClustersAsResult(DescribeCacheClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +431,29 @@ catch (ApiException<DescribeReplicationGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonElasticacheApi.DescribeReplicationGroupsAsResult(new DescribeReplicationGroupsRequest
+{
+    Body = new ActionDescribeReplicationGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +472,8 @@ catch (ApiException<DescribeReplicationGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationGroupsError](src/AmazonElasticache/Errors/DescribeReplicationGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationGroupsError&gt;&gt; DescribeReplicationGroupsAsResult(DescribeReplicationGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -404,6 +533,34 @@ catch (ApiException<CreateCacheParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheParameterGroupApi.CreateCacheParameterGroupAsResult(new CreateCacheParameterGroupRequest
+{
+    Body = new ActionCreateCacheParameterGroupRequest
+    {
+        CacheParameterGroupName = "some example string",
+        CacheParameterGroupFamily = "some example string",
+        Description = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -422,6 +579,8 @@ catch (ApiException<CreateCacheParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateCacheParameterGroupError](src/AmazonElasticache/Errors/CreateCacheParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCacheParameterGroupError&gt;&gt; CreateCacheParameterGroupAsResult(CreateCacheParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -472,6 +631,29 @@ catch (ApiException<DeleteCacheParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheParameterGroupApi.DeleteCacheParameterGroupAsResult(new DeleteCacheParameterGroupRequest
+{
+    Body = new ActionDeleteCacheParameterGroupRequest { CacheParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -490,6 +672,8 @@ catch (ApiException<DeleteCacheParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteCacheParameterGroupError](src/AmazonElasticache/Errors/DeleteCacheParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCacheParameterGroupError&gt;&gt; DeleteCacheParameterGroupAsResult(DeleteCacheParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -540,6 +724,27 @@ catch (ApiException<DescribeCacheParameterGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheParameterGroupApi.DescribeCacheParameterGroupsAsResult(
+    new DescribeCacheParameterGroupsRequest { Body = new ActionDescribeCacheParameterGroupsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -558,6 +763,8 @@ catch (ApiException<DescribeCacheParameterGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeCacheParameterGroupsError](src/AmazonElasticache/Errors/DescribeCacheParameterGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCacheParameterGroupsError&gt;&gt; DescribeCacheParameterGroupsAsResult(DescribeCacheParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -612,6 +819,33 @@ catch (ApiException<ModifyCacheParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheParameterGroupApi.ModifyCacheParameterGroupAsResult(new ModifyCacheParameterGroupRequest
+{
+    Body = new ActionModifyCacheParameterGroupRequest
+    {
+        CacheParameterGroupName = "some example string",
+        ParameterNameValues = [new ParameterNameValue()],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -630,6 +864,8 @@ catch (ApiException<ModifyCacheParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyCacheParameterGroupError](src/AmazonElasticache/Errors/ModifyCacheParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyCacheParameterGroupError&gt;&gt; ModifyCacheParameterGroupAsResult(ModifyCacheParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -680,6 +916,29 @@ catch (ApiException<ResetCacheParameterGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheParameterGroupApi.ResetCacheParameterGroupAsResult(new ResetCacheParameterGroupRequest
+{
+    Body = new ActionResetCacheParameterGroupRequest { CacheParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -698,6 +957,8 @@ catch (ApiException<ResetCacheParameterGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ResetCacheParameterGroupError](src/AmazonElasticache/Errors/ResetCacheParameterGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ResetCacheParameterGroupError&gt;&gt; ResetCacheParameterGroupAsResult(ResetCacheParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -756,6 +1017,33 @@ catch (ApiException<CreateCacheSecurityGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSecurityGroupApi.CreateCacheSecurityGroupAsResult(new CreateCacheSecurityGroupRequest
+{
+    Body = new ActionCreateCacheSecurityGroupRequest
+    {
+        CacheSecurityGroupName = "some example string",
+        Description = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -774,6 +1062,8 @@ catch (ApiException<CreateCacheSecurityGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateCacheSecurityGroupError](src/AmazonElasticache/Errors/CreateCacheSecurityGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCacheSecurityGroupError&gt;&gt; CreateCacheSecurityGroupAsResult(CreateCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -824,6 +1114,29 @@ catch (ApiException<DeleteCacheSecurityGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSecurityGroupApi.DeleteCacheSecurityGroupAsResult(new DeleteCacheSecurityGroupRequest
+{
+    Body = new ActionDeleteCacheSecurityGroupRequest { CacheSecurityGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -842,6 +1155,8 @@ catch (ApiException<DeleteCacheSecurityGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteCacheSecurityGroupError](src/AmazonElasticache/Errors/DeleteCacheSecurityGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCacheSecurityGroupError&gt;&gt; DeleteCacheSecurityGroupAsResult(DeleteCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -892,6 +1207,27 @@ catch (ApiException<DescribeCacheSecurityGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSecurityGroupApi.DescribeCacheSecurityGroupsAsResult(
+    new DescribeCacheSecurityGroupsRequest { Body = new ActionDescribeCacheSecurityGroupsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -910,6 +1246,8 @@ catch (ApiException<DescribeCacheSecurityGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeCacheSecurityGroupsError](src/AmazonElasticache/Errors/DescribeCacheSecurityGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCacheSecurityGroupsError&gt;&gt; DescribeCacheSecurityGroupsAsResult(DescribeCacheSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -969,6 +1307,34 @@ catch (ApiException<CreateCacheSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSubnetGroupApi.CreateCacheSubnetGroupAsResult(new CreateCacheSubnetGroupRequest
+{
+    Body = new ActionCreateCacheSubnetGroupRequest
+    {
+        CacheSubnetGroupName = "some example string",
+        CacheSubnetGroupDescription = "some example string",
+        SubnetIds = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -987,6 +1353,8 @@ catch (ApiException<CreateCacheSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateCacheSubnetGroupError](src/AmazonElasticache/Errors/CreateCacheSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCacheSubnetGroupError&gt;&gt; CreateCacheSubnetGroupAsResult(CreateCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1037,6 +1405,29 @@ catch (ApiException<DeleteCacheSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSubnetGroupApi.DeleteCacheSubnetGroupAsResult(new DeleteCacheSubnetGroupRequest
+{
+    Body = new ActionDeleteCacheSubnetGroupRequest { CacheSubnetGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1055,6 +1446,8 @@ catch (ApiException<DeleteCacheSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteCacheSubnetGroupError](src/AmazonElasticache/Errors/DeleteCacheSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCacheSubnetGroupError&gt;&gt; DeleteCacheSubnetGroupAsResult(DeleteCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1105,6 +1498,29 @@ catch (ApiException<DescribeCacheSubnetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSubnetGroupApi.DescribeCacheSubnetGroupsAsResult(new DescribeCacheSubnetGroupsRequest
+{
+    Body = new ActionDescribeCacheSubnetGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1123,6 +1539,8 @@ catch (ApiException<DescribeCacheSubnetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeCacheSubnetGroupsError](src/AmazonElasticache/Errors/DescribeCacheSubnetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCacheSubnetGroupsError&gt;&gt; DescribeCacheSubnetGroupsAsResult(DescribeCacheSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1173,6 +1591,29 @@ catch (ApiException<ModifyCacheSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CacheSubnetGroupApi.ModifyCacheSubnetGroupAsResult(new ModifyCacheSubnetGroupRequest
+{
+    Body = new ActionModifyCacheSubnetGroupRequest { CacheSubnetGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1191,6 +1632,8 @@ catch (ApiException<ModifyCacheSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyCacheSubnetGroupError](src/AmazonElasticache/Errors/ModifyCacheSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyCacheSubnetGroupError&gt;&gt; ModifyCacheSubnetGroupAsResult(ModifyCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1249,6 +1692,34 @@ catch (ApiException<CreateGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalReplicationGroupApi.CreateGlobalReplicationGroupAsResult(
+    new CreateGlobalReplicationGroupRequest
+    {
+        Body = new ActionCreateGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupIdSuffix = "some example string",
+            PrimaryReplicationGroupId = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1267,6 +1738,8 @@ catch (ApiException<CreateGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateGlobalReplicationGroupError](src/AmazonElasticache/Errors/CreateGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateGlobalReplicationGroupError&gt;&gt; CreateGlobalReplicationGroupAsResult(CreateGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1321,6 +1794,34 @@ catch (ApiException<DeleteGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalReplicationGroupApi.DeleteGlobalReplicationGroupAsResult(
+    new DeleteGlobalReplicationGroupRequest
+    {
+        Body = new ActionDeleteGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            RetainPrimaryReplicationGroup = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1339,6 +1840,8 @@ catch (ApiException<DeleteGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteGlobalReplicationGroupError](src/AmazonElasticache/Errors/DeleteGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGlobalReplicationGroupError&gt;&gt; DeleteGlobalReplicationGroupAsResult(DeleteGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1389,6 +1892,27 @@ catch (ApiException<DescribeGlobalReplicationGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalReplicationGroupApi.DescribeGlobalReplicationGroupsAsResult(
+    new DescribeGlobalReplicationGroupsRequest { Body = new ActionDescribeGlobalReplicationGroupsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1407,6 +1931,8 @@ catch (ApiException<DescribeGlobalReplicationGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeGlobalReplicationGroupsError](src/AmazonElasticache/Errors/DescribeGlobalReplicationGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeGlobalReplicationGroupsError&gt;&gt; DescribeGlobalReplicationGroupsAsResult(DescribeGlobalReplicationGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1463,6 +1989,35 @@ catch (ApiException<DisassociateGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalReplicationGroupApi.DisassociateGlobalReplicationGroupAsResult(
+    new DisassociateGlobalReplicationGroupRequest
+    {
+        Body = new ActionDisassociateGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            ReplicationGroupId = "some example string",
+            ReplicationGroupRegion = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1481,6 +2036,8 @@ catch (ApiException<DisassociateGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DisassociateGlobalReplicationGroupError](src/AmazonElasticache/Errors/DisassociateGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateGlobalReplicationGroupError&gt;&gt; DisassociateGlobalReplicationGroupAsResult(DisassociateGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1535,6 +2092,34 @@ catch (ApiException<ModifyGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalReplicationGroupApi.ModifyGlobalReplicationGroupAsResult(
+    new ModifyGlobalReplicationGroupRequest
+    {
+        Body = new ActionModifyGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            ApplyImmediately = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1553,6 +2138,8 @@ catch (ApiException<ModifyGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyGlobalReplicationGroupError](src/AmazonElasticache/Errors/ModifyGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyGlobalReplicationGroupError&gt;&gt; ModifyGlobalReplicationGroupAsResult(ModifyGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1604,6 +2191,29 @@ catch (ApiException<StartMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Migration.StartMigrationAsResult(new StartMigrationRequest
+{
+    Body = new ActionStartMigrationRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1622,6 +2232,8 @@ catch (ApiException<StartMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[StartMigrationError](src/AmazonElasticache/Errors/StartMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMigrationError&gt;&gt; StartMigrationAsResult(StartMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1672,6 +2284,29 @@ catch (ApiException<StopMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Migration.StopMigrationAsResult(new StopMigrationOperationRequest
+{
+    Body = new ActionStopMigrationRequest { ServerlessCacheName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1690,6 +2325,8 @@ catch (ApiException<StopMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[StopMigrationError](src/AmazonElasticache/Errors/StopMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopMigrationError&gt;&gt; StopMigrationAsResult(StopMigrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1744,6 +2381,33 @@ catch (ApiException<TestMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Migration.TestMigrationAsResult(new TestMigrationRequest
+{
+    Body = new ActionTestMigrationRequest
+    {
+        ReplicationGroupId = "some example string",
+        CustomerNodeEndpointList = [new CustomerNodeEndpoint()],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1762,6 +2426,8 @@ catch (ApiException<TestMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[TestMigrationError](src/AmazonElasticache/Errors/TestMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestMigrationError&gt;&gt; TestMigrationAsResult(TestMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1821,6 +2487,35 @@ catch (ApiException<AuthorizeCacheSecurityGroupIngressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AuthorizeCacheSecurityGroupIngressAsResult(
+    new AuthorizeCacheSecurityGroupIngressRequest
+    {
+        Body = new ActionAuthorizeCacheSecurityGroupIngressRequest
+        {
+            CacheSecurityGroupName = "some example string",
+            Ec2SecurityGroupName = "some example string",
+            Ec2SecurityGroupOwnerId = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1839,6 +2534,8 @@ catch (ApiException<AuthorizeCacheSecurityGroupIngressError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[AuthorizeCacheSecurityGroupIngressError](src/AmazonElasticache/Errors/AuthorizeCacheSecurityGroupIngressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AuthorizeCacheSecurityGroupIngressError&gt;&gt; AuthorizeCacheSecurityGroupIngressAsResult(AuthorizeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1889,6 +2586,29 @@ catch (ApiException<CompleteMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CompleteMigrationAsResult(new CompleteMigrationRequest
+{
+    Body = new ActionCompleteMigrationRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1907,6 +2627,8 @@ catch (ApiException<CompleteMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CompleteMigrationError](src/AmazonElasticache/Errors/CompleteMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CompleteMigrationError&gt;&gt; CompleteMigrationAsResult(CompleteMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1961,6 +2683,33 @@ catch (ApiException<CopyServerlessCacheSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyServerlessCacheSnapshotAsResult(new CopyServerlessCacheSnapshotOperationRequest
+{
+    Body = new ActionCopyServerlessCacheSnapshotRequest
+    {
+        SourceServerlessCacheSnapshotName = "some example string",
+        TargetServerlessCacheSnapshotName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1979,6 +2728,8 @@ catch (ApiException<CopyServerlessCacheSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CopyServerlessCacheSnapshotError](src/AmazonElasticache/Errors/CopyServerlessCacheSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyServerlessCacheSnapshotError&gt;&gt; CopyServerlessCacheSnapshotAsResult(CopyServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2033,6 +2784,33 @@ catch (ApiException<CopySnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopySnapshotAsResult(new CopySnapshotRequest
+{
+    Body = new ActionCopySnapshotRequest
+    {
+        SourceSnapshotName = "some example string",
+        TargetSnapshotName = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2051,6 +2829,8 @@ catch (ApiException<CopySnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CopySnapshotError](src/AmazonElasticache/Errors/CopySnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopySnapshotError&gt;&gt; CopySnapshotAsResult(CopySnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2107,6 +2887,35 @@ catch (ApiException<DecreaseNodeGroupsInGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DecreaseNodeGroupsInGlobalReplicationGroupAsResult(
+    new DecreaseNodeGroupsInGlobalReplicationGroupRequest
+    {
+        Body = new ActionDecreaseNodeGroupsInGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            NodeGroupCount = 1,
+            ApplyImmediately = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2125,6 +2934,8 @@ catch (ApiException<DecreaseNodeGroupsInGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DecreaseNodeGroupsInGlobalReplicationGroupError](src/AmazonElasticache/Errors/DecreaseNodeGroupsInGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DecreaseNodeGroupsInGlobalReplicationGroupError&gt;&gt; DecreaseNodeGroupsInGlobalReplicationGroupAsResult(DecreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2179,6 +2990,33 @@ catch (ApiException<DecreaseReplicaCountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DecreaseReplicaCountAsResult(new DecreaseReplicaCountRequest
+{
+    Body = new ActionDecreaseReplicaCountRequest
+    {
+        ReplicationGroupId = "some example string",
+        ApplyImmediately = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2197,6 +3035,8 @@ catch (ApiException<DecreaseReplicaCountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DecreaseReplicaCountError](src/AmazonElasticache/Errors/DecreaseReplicaCountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DecreaseReplicaCountError&gt;&gt; DecreaseReplicaCountAsResult(DecreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2247,6 +3087,29 @@ catch (ApiException<DeleteReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteReplicationGroupAsResult(new DeleteReplicationGroupRequest
+{
+    Body = new ActionDeleteReplicationGroupRequest { ReplicationGroupId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2265,6 +3128,8 @@ catch (ApiException<DeleteReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationGroupError](src/AmazonElasticache/Errors/DeleteReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationGroupError&gt;&gt; DeleteReplicationGroupAsResult(DeleteReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2312,6 +3177,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCacheEngineVersionsAsResult(new DescribeCacheEngineVersionsRequest
+{
+    Body = new ActionDescribeCacheEngineVersionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2330,6 +3215,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonElasticache/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeCacheEngineVersionsAsResult(DescribeCacheEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2380,6 +3267,29 @@ catch (ApiException<DescribeCacheParametersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCacheParametersAsResult(new DescribeCacheParametersRequest
+{
+    Body = new ActionDescribeCacheParametersRequest { CacheParameterGroupName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2398,6 +3308,8 @@ catch (ApiException<DescribeCacheParametersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeCacheParametersError](src/AmazonElasticache/Errors/DescribeCacheParametersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCacheParametersError&gt;&gt; DescribeCacheParametersAsResult(DescribeCacheParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2448,6 +3360,29 @@ catch (ApiException<DescribeEngineDefaultParametersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEngineDefaultParametersAsResult(new DescribeEngineDefaultParametersRequest
+{
+    Body = new ActionDescribeEngineDefaultParametersRequest { CacheParameterGroupFamily = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2466,6 +3401,8 @@ catch (ApiException<DescribeEngineDefaultParametersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeEngineDefaultParametersError](src/AmazonElasticache/Errors/DescribeEngineDefaultParametersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEngineDefaultParametersError&gt;&gt; DescribeEngineDefaultParametersAsResult(DescribeEngineDefaultParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2513,6 +3450,29 @@ catch (ApiException<DescribeEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEventsAsResult(new DescribeEventsRequest
+{
+    Body = new ActionDescribeEventsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2531,6 +3491,8 @@ catch (ApiException<DescribeEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeEventsError](src/AmazonElasticache/Errors/DescribeEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventsError&gt;&gt; DescribeEventsAsResult(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2581,6 +3543,29 @@ catch (ApiException<DescribeReservedCacheNodesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeReservedCacheNodesAsResult(new DescribeReservedCacheNodesRequest
+{
+    Body = new ActionDescribeReservedCacheNodesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2599,6 +3584,8 @@ catch (ApiException<DescribeReservedCacheNodesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedCacheNodesError](src/AmazonElasticache/Errors/DescribeReservedCacheNodesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReservedCacheNodesError&gt;&gt; DescribeReservedCacheNodesAsResult(DescribeReservedCacheNodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2649,6 +3636,27 @@ catch (ApiException<DescribeReservedCacheNodesOfferingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeReservedCacheNodesOfferingsAsResult(
+    new DescribeReservedCacheNodesOfferingsRequest { Body = new ActionDescribeReservedCacheNodesOfferingsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2667,6 +3675,8 @@ catch (ApiException<DescribeReservedCacheNodesOfferingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedCacheNodesOfferingsError](src/AmazonElasticache/Errors/DescribeReservedCacheNodesOfferingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReservedCacheNodesOfferingsError&gt;&gt; DescribeReservedCacheNodesOfferingsAsResult(DescribeReservedCacheNodesOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2717,6 +3727,29 @@ catch (ApiException<DescribeServiceUpdatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeServiceUpdatesAsResult(new DescribeServiceUpdatesRequest
+{
+    Body = new ActionDescribeServiceUpdatesRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2735,6 +3768,8 @@ catch (ApiException<DescribeServiceUpdatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeServiceUpdatesError](src/AmazonElasticache/Errors/DescribeServiceUpdatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServiceUpdatesError&gt;&gt; DescribeServiceUpdatesAsResult(DescribeServiceUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2790,6 +3825,34 @@ catch (ApiException<FailoverGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FailoverGlobalReplicationGroupAsResult(new FailoverGlobalReplicationGroupRequest
+{
+    Body = new ActionFailoverGlobalReplicationGroupRequest
+    {
+        GlobalReplicationGroupId = "some example string",
+        PrimaryRegion = "some example string",
+        PrimaryReplicationGroupId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2808,6 +3871,8 @@ catch (ApiException<FailoverGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[FailoverGlobalReplicationGroupError](src/AmazonElasticache/Errors/FailoverGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FailoverGlobalReplicationGroupError&gt;&gt; FailoverGlobalReplicationGroupAsResult(FailoverGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2864,6 +3929,35 @@ catch (ApiException<IncreaseNodeGroupsInGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.IncreaseNodeGroupsInGlobalReplicationGroupAsResult(
+    new IncreaseNodeGroupsInGlobalReplicationGroupRequest
+    {
+        Body = new ActionIncreaseNodeGroupsInGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            NodeGroupCount = 1,
+            ApplyImmediately = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2882,6 +3976,8 @@ catch (ApiException<IncreaseNodeGroupsInGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[IncreaseNodeGroupsInGlobalReplicationGroupError](src/AmazonElasticache/Errors/IncreaseNodeGroupsInGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, IncreaseNodeGroupsInGlobalReplicationGroupError&gt;&gt; IncreaseNodeGroupsInGlobalReplicationGroupAsResult(IncreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2936,6 +4032,33 @@ catch (ApiException<IncreaseReplicaCountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.IncreaseReplicaCountAsResult(new IncreaseReplicaCountRequest
+{
+    Body = new ActionIncreaseReplicaCountRequest
+    {
+        ReplicationGroupId = "some example string",
+        ApplyImmediately = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2954,6 +4077,8 @@ catch (ApiException<IncreaseReplicaCountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[IncreaseReplicaCountError](src/AmazonElasticache/Errors/IncreaseReplicaCountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, IncreaseReplicaCountError&gt;&gt; IncreaseReplicaCountAsResult(IncreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3004,6 +4129,27 @@ catch (ApiException<ListAllowedNodeTypeModificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAllowedNodeTypeModificationsAsResult(
+    new ListAllowedNodeTypeModificationsRequest { Body = new ActionListAllowedNodeTypeModificationsRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3022,6 +4168,8 @@ catch (ApiException<ListAllowedNodeTypeModificationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ListAllowedNodeTypeModificationsError](src/AmazonElasticache/Errors/ListAllowedNodeTypeModificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAllowedNodeTypeModificationsError&gt;&gt; ListAllowedNodeTypeModificationsAsResult(ListAllowedNodeTypeModificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3072,6 +4220,29 @@ catch (ApiException<ModifyCacheClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyCacheClusterAsResult(new ModifyCacheClusterRequest
+{
+    Body = new ActionModifyCacheClusterRequest { CacheClusterId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3090,6 +4261,8 @@ catch (ApiException<ModifyCacheClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyCacheClusterError](src/AmazonElasticache/Errors/ModifyCacheClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyCacheClusterError&gt;&gt; ModifyCacheClusterAsResult(ModifyCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3140,6 +4313,29 @@ catch (ApiException<ModifyReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyReplicationGroupAsResult(new ModifyReplicationGroupRequest
+{
+    Body = new ActionModifyReplicationGroupRequest { ReplicationGroupId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3158,6 +4354,8 @@ catch (ApiException<ModifyReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationGroupError](src/AmazonElasticache/Errors/ModifyReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationGroupError&gt;&gt; ModifyReplicationGroupAsResult(ModifyReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3213,6 +4411,35 @@ catch (ApiException<ModifyReplicationGroupShardConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyReplicationGroupShardConfigurationAsResult(
+    new ModifyReplicationGroupShardConfigurationRequest
+    {
+        Body = new ActionModifyReplicationGroupShardConfigurationRequest
+        {
+            ReplicationGroupId = "some example string",
+            NodeGroupCount = 1,
+            ApplyImmediately = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3231,6 +4458,8 @@ catch (ApiException<ModifyReplicationGroupShardConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationGroupShardConfigurationError](src/AmazonElasticache/Errors/ModifyReplicationGroupShardConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationGroupShardConfigurationError&gt;&gt; ModifyReplicationGroupShardConfigurationAsResult(ModifyReplicationGroupShardConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3285,6 +4514,33 @@ catch (ApiException<PrepareMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PrepareMigrationAsResult(new PrepareMigrationOperationRequest
+{
+    Body = new ActionPrepareMigrationRequest
+    {
+        ServerlessCacheName = "some example string",
+        CustomerNodeEndpointList = [new CustomerNodeEndpoint()],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3303,6 +4559,8 @@ catch (ApiException<PrepareMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[PrepareMigrationError](src/AmazonElasticache/Errors/PrepareMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PrepareMigrationError&gt;&gt; PrepareMigrationAsResult(PrepareMigrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3356,6 +4614,33 @@ catch (ApiException<PurchaseReservedCacheNodesOfferingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PurchaseReservedCacheNodesOfferingAsResult(
+    new PurchaseReservedCacheNodesOfferingRequest
+    {
+        Body = new ActionPurchaseReservedCacheNodesOfferingRequest
+        {
+            ReservedCacheNodesOfferingId = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3374,6 +4659,8 @@ catch (ApiException<PurchaseReservedCacheNodesOfferingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[PurchaseReservedCacheNodesOfferingError](src/AmazonElasticache/Errors/PurchaseReservedCacheNodesOfferingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PurchaseReservedCacheNodesOfferingError&gt;&gt; PurchaseReservedCacheNodesOfferingAsResult(PurchaseReservedCacheNodesOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3428,6 +4715,34 @@ catch (ApiException<RebalanceSlotsInGlobalReplicationGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RebalanceSlotsInGlobalReplicationGroupAsResult(
+    new RebalanceSlotsInGlobalReplicationGroupRequest
+    {
+        Body = new ActionRebalanceSlotsInGlobalReplicationGroupRequest
+        {
+            GlobalReplicationGroupId = "some example string",
+            ApplyImmediately = true,
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3446,6 +4761,8 @@ catch (ApiException<RebalanceSlotsInGlobalReplicationGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[RebalanceSlotsInGlobalReplicationGroupError](src/AmazonElasticache/Errors/RebalanceSlotsInGlobalReplicationGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebalanceSlotsInGlobalReplicationGroupError&gt;&gt; RebalanceSlotsInGlobalReplicationGroupAsResult(RebalanceSlotsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3500,6 +4817,33 @@ catch (ApiException<RebootCacheClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RebootCacheClusterAsResult(new RebootCacheClusterRequest
+{
+    Body = new ActionRebootCacheClusterRequest
+    {
+        CacheClusterId = "some example string",
+        CacheNodeIdsToReboot = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3518,6 +4862,8 @@ catch (ApiException<RebootCacheClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[RebootCacheClusterError](src/AmazonElasticache/Errors/RebootCacheClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebootCacheClusterError&gt;&gt; RebootCacheClusterAsResult(RebootCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3573,6 +4919,34 @@ catch (ApiException<RevokeCacheSecurityGroupIngressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RevokeCacheSecurityGroupIngressAsResult(new RevokeCacheSecurityGroupIngressRequest
+{
+    Body = new ActionRevokeCacheSecurityGroupIngressRequest
+    {
+        CacheSecurityGroupName = "some example string",
+        Ec2SecurityGroupName = "some example string",
+        Ec2SecurityGroupOwnerId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3591,6 +4965,8 @@ catch (ApiException<RevokeCacheSecurityGroupIngressError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[RevokeCacheSecurityGroupIngressError](src/AmazonElasticache/Errors/RevokeCacheSecurityGroupIngressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RevokeCacheSecurityGroupIngressError&gt;&gt; RevokeCacheSecurityGroupIngressAsResult(RevokeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3645,6 +5021,33 @@ catch (ApiException<TestFailoverError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TestFailoverAsResult(new TestFailoverRequest
+{
+    Body = new ActionTestFailoverRequest
+    {
+        ReplicationGroupId = "some example string",
+        NodeGroupId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3663,6 +5066,8 @@ catch (ApiException<TestFailoverError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[TestFailoverError](src/AmazonElasticache/Errors/TestFailoverError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestFailoverError&gt;&gt; TestFailoverAsResult(TestFailoverRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3721,6 +5126,33 @@ catch (ApiException<CreateServerlessCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheApi.CreateServerlessCacheAsResult(new CreateServerlessCacheOperationRequest
+{
+    Body = new ActionCreateServerlessCacheRequest
+    {
+        ServerlessCacheName = "some example string",
+        Engine = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3739,6 +5171,8 @@ catch (ApiException<CreateServerlessCacheError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateServerlessCacheError](src/AmazonElasticache/Errors/CreateServerlessCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateServerlessCacheError&gt;&gt; CreateServerlessCacheAsResult(CreateServerlessCacheOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3789,6 +5223,29 @@ catch (ApiException<DeleteServerlessCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheApi.DeleteServerlessCacheAsResult(new DeleteServerlessCacheOperationRequest
+{
+    Body = new ActionDeleteServerlessCacheRequest { ServerlessCacheName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3807,6 +5264,8 @@ catch (ApiException<DeleteServerlessCacheError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteServerlessCacheError](src/AmazonElasticache/Errors/DeleteServerlessCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServerlessCacheError&gt;&gt; DeleteServerlessCacheAsResult(DeleteServerlessCacheOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3857,6 +5316,27 @@ catch (ApiException<DescribeServerlessCachesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheApi.DescribeServerlessCachesAsResult(
+    new DescribeServerlessCachesOperationRequest { Body = new ActionDescribeServerlessCachesRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3875,6 +5355,8 @@ catch (ApiException<DescribeServerlessCachesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeServerlessCachesError](src/AmazonElasticache/Errors/DescribeServerlessCachesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServerlessCachesError&gt;&gt; DescribeServerlessCachesAsResult(DescribeServerlessCachesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3925,6 +5407,29 @@ catch (ApiException<ModifyServerlessCacheError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheApi.ModifyServerlessCacheAsResult(new ModifyServerlessCacheOperationRequest
+{
+    Body = new ActionModifyServerlessCacheRequest { ServerlessCacheName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3943,6 +5448,8 @@ catch (ApiException<ModifyServerlessCacheError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyServerlessCacheError](src/AmazonElasticache/Errors/ModifyServerlessCacheError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyServerlessCacheError&gt;&gt; ModifyServerlessCacheAsResult(ModifyServerlessCacheOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4002,6 +5509,34 @@ catch (ApiException<CreateServerlessCacheSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheSnapshotApi.CreateServerlessCacheSnapshotAsResult(
+    new CreateServerlessCacheSnapshotOperationRequest
+    {
+        Body = new ActionCreateServerlessCacheSnapshotRequest
+        {
+            ServerlessCacheSnapshotName = "some example string",
+            ServerlessCacheName = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4020,6 +5555,8 @@ catch (ApiException<CreateServerlessCacheSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateServerlessCacheSnapshotError](src/AmazonElasticache/Errors/CreateServerlessCacheSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateServerlessCacheSnapshotError&gt;&gt; CreateServerlessCacheSnapshotAsResult(CreateServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4074,6 +5611,30 @@ catch (ApiException<DeleteServerlessCacheSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheSnapshotApi.DeleteServerlessCacheSnapshotAsResult(
+    new DeleteServerlessCacheSnapshotOperationRequest
+    {
+        Body = new ActionDeleteServerlessCacheSnapshotRequest { ServerlessCacheSnapshotName = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4092,6 +5653,8 @@ catch (ApiException<DeleteServerlessCacheSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteServerlessCacheSnapshotError](src/AmazonElasticache/Errors/DeleteServerlessCacheSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServerlessCacheSnapshotError&gt;&gt; DeleteServerlessCacheSnapshotAsResult(DeleteServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4143,6 +5706,30 @@ catch (ApiException<DescribeServerlessCacheSnapshotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheSnapshotApi.DescribeServerlessCacheSnapshotsAsResult(
+    new DescribeServerlessCacheSnapshotsOperationRequest
+    {
+        Body = new ActionDescribeServerlessCacheSnapshotsRequest(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4161,6 +5748,8 @@ catch (ApiException<DescribeServerlessCacheSnapshotsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeServerlessCacheSnapshotsError](src/AmazonElasticache/Errors/DescribeServerlessCacheSnapshotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServerlessCacheSnapshotsError&gt;&gt; DescribeServerlessCacheSnapshotsAsResult(DescribeServerlessCacheSnapshotsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4216,6 +5805,34 @@ catch (ApiException<ExportServerlessCacheSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServerlessCacheSnapshotApi.ExportServerlessCacheSnapshotAsResult(
+    new ExportServerlessCacheSnapshotOperationRequest
+    {
+        Body = new ActionExportServerlessCacheSnapshotRequest
+        {
+            ServerlessCacheSnapshotName = "some example string",
+            S3BucketName = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4234,6 +5851,8 @@ catch (ApiException<ExportServerlessCacheSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ExportServerlessCacheSnapshotError](src/AmazonElasticache/Errors/ExportServerlessCacheSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExportServerlessCacheSnapshotError&gt;&gt; ExportServerlessCacheSnapshotAsResult(ExportServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4288,6 +5907,29 @@ catch (ApiException<CreateSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SnapshotApi.CreateSnapshotAsResult(new CreateSnapshotRequest
+{
+    Body = new ActionCreateSnapshotRequest { SnapshotName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4306,6 +5948,8 @@ catch (ApiException<CreateSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateSnapshotError](src/AmazonElasticache/Errors/CreateSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSnapshotError&gt;&gt; CreateSnapshotAsResult(CreateSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4356,6 +6000,29 @@ catch (ApiException<DeleteSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SnapshotApi.DeleteSnapshotAsResult(new DeleteSnapshotRequest
+{
+    Body = new ActionDeleteSnapshotRequest { SnapshotName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4374,6 +6041,8 @@ catch (ApiException<DeleteSnapshotError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteSnapshotError](src/AmazonElasticache/Errors/DeleteSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSnapshotError&gt;&gt; DeleteSnapshotAsResult(DeleteSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4424,6 +6093,29 @@ catch (ApiException<DescribeSnapshotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SnapshotApi.DescribeSnapshotsAsResult(new DescribeSnapshotsRequest
+{
+    Body = new ActionDescribeSnapshotsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4442,6 +6134,8 @@ catch (ApiException<DescribeSnapshotsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeSnapshotsError](src/AmazonElasticache/Errors/DescribeSnapshotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSnapshotsError&gt;&gt; DescribeSnapshotsAsResult(DescribeSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4496,6 +6190,29 @@ catch (ApiException<AddTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.AddTagsToResourceAsResult(new AddTagsToResourceRequest
+{
+    Body = new ActionAddTagsToResourceRequest { ResourceName = "some example string", Tags = [new Tag()] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4514,6 +6231,8 @@ catch (ApiException<AddTagsToResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[AddTagsToResourceError](src/AmazonElasticache/Errors/AddTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToResourceError&gt;&gt; AddTagsToResourceAsResult(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4564,6 +6283,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    Body = new ActionListTagsForResourceRequest { ResourceName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4582,6 +6324,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonElasticache/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4636,6 +6380,33 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.RemoveTagsFromResourceAsResult(new RemoveTagsFromResourceRequest
+{
+    Body = new ActionRemoveTagsFromResourceRequest
+    {
+        ResourceName = "some example string",
+        TagKeys = ["some example string"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4654,6 +6425,8 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromResourceError](src/AmazonElasticache/Errors/RemoveTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromResourceError&gt;&gt; RemoveTagsFromResourceAsResult(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4708,6 +6481,29 @@ catch (ApiException<BatchApplyUpdateActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UpdateActionApi.BatchApplyUpdateActionAsResult(new BatchApplyUpdateActionRequest
+{
+    Body = new ActionBatchApplyUpdateActionRequest { ServiceUpdateName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4726,6 +6522,8 @@ catch (ApiException<BatchApplyUpdateActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[BatchApplyUpdateActionError](src/AmazonElasticache/Errors/BatchApplyUpdateActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchApplyUpdateActionError&gt;&gt; BatchApplyUpdateActionAsResult(BatchApplyUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4776,6 +6574,29 @@ catch (ApiException<BatchStopUpdateActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UpdateActionApi.BatchStopUpdateActionAsResult(new BatchStopUpdateActionRequest
+{
+    Body = new ActionBatchStopUpdateActionRequest { ServiceUpdateName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4794,6 +6615,8 @@ catch (ApiException<BatchStopUpdateActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[BatchStopUpdateActionError](src/AmazonElasticache/Errors/BatchStopUpdateActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchStopUpdateActionError&gt;&gt; BatchStopUpdateActionAsResult(BatchStopUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4844,6 +6667,29 @@ catch (ApiException<DescribeUpdateActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UpdateActionApi.DescribeUpdateActionsAsResult(new DescribeUpdateActionsRequest
+{
+    Body = new ActionDescribeUpdateActionsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4862,6 +6708,8 @@ catch (ApiException<DescribeUpdateActionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeUpdateActionsError](src/AmazonElasticache/Errors/DescribeUpdateActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeUpdateActionsError&gt;&gt; DescribeUpdateActionsAsResult(DescribeUpdateActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4922,6 +6770,35 @@ catch (ApiException<CreateUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserApi.CreateUserAsResult(new CreateUserRequest
+{
+    Body = new ActionCreateUserRequest
+    {
+        UserId = "some example string",
+        UserName = "some example string",
+        Engine = "some example string",
+        AccessString = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4940,6 +6817,8 @@ catch (ApiException<CreateUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateUserError](src/AmazonElasticache/Errors/CreateUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateUserError&gt;&gt; CreateUserAsResult(CreateUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4990,6 +6869,29 @@ catch (ApiException<DeleteUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserApi.DeleteUserAsResult(new DeleteUserRequest
+{
+    Body = new ActionDeleteUserRequest { UserId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5008,6 +6910,8 @@ catch (ApiException<DeleteUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteUserError](src/AmazonElasticache/Errors/DeleteUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserError&gt;&gt; DeleteUserAsResult(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5055,6 +6959,29 @@ catch (ApiException<DescribeUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserApi.DescribeUsersAsResult(new DescribeUsersRequest
+{
+    Body = new ActionDescribeUsersRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5073,6 +7000,8 @@ catch (ApiException<DescribeUsersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeUsersError](src/AmazonElasticache/Errors/DescribeUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeUsersError&gt;&gt; DescribeUsersAsResult(DescribeUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5123,6 +7052,29 @@ catch (ApiException<ModifyUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserApi.ModifyUserAsResult(new ModifyUserRequest
+{
+    Body = new ActionModifyUserRequest { UserId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5141,6 +7093,8 @@ catch (ApiException<ModifyUserError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyUserError](src/AmazonElasticache/Errors/ModifyUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyUserError&gt;&gt; ModifyUserAsResult(ModifyUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5195,6 +7149,29 @@ catch (ApiException<CreateUserGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserGroupApi.CreateUserGroupAsResult(new CreateUserGroupRequest
+{
+    Body = new ActionCreateUserGroupRequest { UserGroupId = "some example string", Engine = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5213,6 +7190,8 @@ catch (ApiException<CreateUserGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[CreateUserGroupError](src/AmazonElasticache/Errors/CreateUserGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateUserGroupError&gt;&gt; CreateUserGroupAsResult(CreateUserGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5263,6 +7242,29 @@ catch (ApiException<DeleteUserGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserGroupApi.DeleteUserGroupAsResult(new DeleteUserGroupRequest
+{
+    Body = new ActionDeleteUserGroupRequest { UserGroupId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5281,6 +7283,8 @@ catch (ApiException<DeleteUserGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DeleteUserGroupError](src/AmazonElasticache/Errors/DeleteUserGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUserGroupError&gt;&gt; DeleteUserGroupAsResult(DeleteUserGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5331,6 +7335,29 @@ catch (ApiException<DescribeUserGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserGroupApi.DescribeUserGroupsAsResult(new DescribeUserGroupsRequest
+{
+    Body = new ActionDescribeUserGroupsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5349,6 +7376,8 @@ catch (ApiException<DescribeUserGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[DescribeUserGroupsError](src/AmazonElasticache/Errors/DescribeUserGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeUserGroupsError&gt;&gt; DescribeUserGroupsAsResult(DescribeUserGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5399,6 +7428,29 @@ catch (ApiException<ModifyUserGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserGroupApi.ModifyUserGroupAsResult(new ModifyUserGroupRequest
+{
+    Body = new ActionModifyUserGroupRequest { UserGroupId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5417,6 +7469,8 @@ catch (ApiException<ModifyUserGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonElasticache/Core/Exceptions/ApiException.cs)&lt;[ModifyUserGroupError](src/AmazonElasticache/Errors/ModifyUserGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyUserGroupError&gt;&gt; ModifyUserGroupAsResult(ModifyUserGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

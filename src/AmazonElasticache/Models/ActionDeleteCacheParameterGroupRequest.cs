@@ -6,11 +6,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDeleteCacheParameterGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DeleteCacheParameterGroup";
+    public string Action { get; private init; } = "DeleteCacheParameterGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The name of the cache parameter group to delete. The specified cache security group must not be associated with any clusters.

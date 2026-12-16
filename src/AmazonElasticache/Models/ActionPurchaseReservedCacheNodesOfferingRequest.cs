@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionPurchaseReservedCacheNodesOfferingRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "PurchaseReservedCacheNodesOffering";
+    public string Action { get; private init; } = "PurchaseReservedCacheNodesOffering";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The ID of the reserved cache node offering to purchase. Example: 438012d3-4052-4cc7-b2e3-8d3372e0e706

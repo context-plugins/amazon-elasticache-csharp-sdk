@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionCreateSnapshotRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateSnapshot";
+    public string Action { get; private init; } = "CreateSnapshot";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The identifier of an existing replication group. The snapshot is created from this replication group.

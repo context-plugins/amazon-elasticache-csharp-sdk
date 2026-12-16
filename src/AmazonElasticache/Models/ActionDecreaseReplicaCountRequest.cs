@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDecreaseReplicaCountRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DecreaseReplicaCount";
+    public string Action { get; private init; } = "DecreaseReplicaCount";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The id of the replication group from which you want to remove replica nodes.

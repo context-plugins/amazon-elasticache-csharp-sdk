@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionCopyServerlessCacheSnapshotRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CopyServerlessCacheSnapshot";
+    public string Action { get; private init; } = "CopyServerlessCacheSnapshot";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The identifier of the existing serverless cache’s snapshot to be copied. Available for Valkey, Redis OSS and Serverless Memcached only.

@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionCreateServerlessCacheSnapshotRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateServerlessCacheSnapshot";
+    public string Action { get; private init; } = "CreateServerlessCacheSnapshot";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The name for the snapshot being created. Must be unique for the customer account. Available for Valkey, Redis OSS and Serverless Memcached only. Must be between 1 and 255 characters. This value is stored as a lowercase string.

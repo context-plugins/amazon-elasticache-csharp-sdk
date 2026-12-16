@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeCacheClustersRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeCacheClusters";
+    public string Action { get; private init; } = "DescribeCacheClusters";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The user-supplied cluster identifier. If this parameter is specified, only information about that specific cluster is returned. This parameter isn't case sensitive.

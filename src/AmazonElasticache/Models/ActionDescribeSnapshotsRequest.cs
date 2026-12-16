@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeSnapshotsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeSnapshots";
+    public string Action { get; private init; } = "DescribeSnapshots";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// A user-supplied replication group identifier. If this parameter is specified, only snapshots associated with that specific replication group are described.

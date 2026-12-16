@@ -53,6 +53,32 @@ public sealed class UserApi
             cancellationToken);
 
     /// <summary>
+    /// Create User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CreateUserError"/> instance.</returns>
+    /// <remarks>
+    /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more information, see Using Role Based Access Control (RBAC).
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CreateUserError>> CreateUserAsResult(CreateUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=CreateUser"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            CreateUserError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete User
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class UserApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DeleteUser"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DeleteUserError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteUserError"/> instance.</returns>
+    /// <remarks>
+    /// For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will be removed from all user groups and in turn removed from all replication groups. For more information, see Using Role Based Access Control (RBAC).
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteUserError>> DeleteUserAsResult(DeleteUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DeleteUser"),
             [],
             [],
@@ -107,6 +159,32 @@ public sealed class UserApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Users
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeUsersError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of users.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeUsersError>> DescribeUsersAsResult(DescribeUsersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=DescribeUsers"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DescribeUsersError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Modify User
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -121,6 +199,32 @@ public sealed class UserApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=ModifyUser"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            ModifyUserError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Modify User
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ModifyUserError"/> instance.</returns>
+    /// <remarks>
+    /// Changes user password(s) and/or access string.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ModifyUserError>> ModifyUserAsResult(ModifyUserRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=ModifyUser"),
             [],
             [],

@@ -9,11 +9,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeUpdateActionsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeUpdateActions";
+    public string Action { get; private init; } = "DescribeUpdateActions";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The unique ID of the service update

@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionCreateCacheSecurityGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateCacheSecurityGroup";
+    public string Action { get; private init; } = "CreateCacheSecurityGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// A name for the cache security group. This value is stored as a lowercase string. Constraints: Must contain no more than 255 alphanumeric characters. Cannot be the word "Default". Example: mysecuritygroup

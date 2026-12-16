@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionListAllowedNodeTypeModificationsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ListAllowedNodeTypeModifications";
+    public string Action { get; private init; } = "ListAllowedNodeTypeModifications";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The name of the cluster you want to scale up to a larger node instanced type. ElastiCache uses the cluster id to identify the current node type of this cluster and from that to create a list of node types you can scale up to. You must provide a value for either the CacheClusterId or the ReplicationGroupId.

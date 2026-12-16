@@ -12,6 +12,7 @@ Accessor: `client.ServerlessCacheSnapshotApi` · Source: `src/AmazonElasticache/
 - **Signature**: `CreateServerlessCacheSnapshot(CreateServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateServerlessCacheSnapshotError>> CreateServerlessCacheSnapshotAsResult(CreateServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateServerlessCacheSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ServerlessCacheSnapshotApi` · Source: `src/AmazonElasticache/
 - **Signature**: `DeleteServerlessCacheSnapshot(DeleteServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteServerlessCacheSnapshotError>> DeleteServerlessCacheSnapshotAsResult(DeleteServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteServerlessCacheSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ServerlessCacheSnapshotApi` · Source: `src/AmazonElasticache/
 - **Signature**: `DescribeServerlessCacheSnapshots(DescribeServerlessCacheSnapshotsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeServerlessCacheSnapshotsError>> DescribeServerlessCacheSnapshotsAsResult(DescribeServerlessCacheSnapshotsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeServerlessCacheSnapshotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.ServerlessCacheSnapshotApi` · Source: `src/AmazonElasticache/
 - **Signature**: `ExportServerlessCacheSnapshot(ExportServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ExportServerlessCacheSnapshotError>> ExportServerlessCacheSnapshotAsResult(ExportServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExportServerlessCacheSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

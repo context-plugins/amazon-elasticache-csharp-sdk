@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `AuthorizeCacheSecurityGroupIngress(AuthorizeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AuthorizeCacheSecurityGroupIngressError>> AuthorizeCacheSecurityGroupIngressAsResult(AuthorizeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AuthorizeCacheSecurityGroupIngressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `CompleteMigration(CompleteMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CompleteMigrationError>> CompleteMigrationAsResult(CompleteMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteMigrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `CopyServerlessCacheSnapshot(CopyServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CopyServerlessCacheSnapshotError>> CopyServerlessCacheSnapshotAsResult(CopyServerlessCacheSnapshotOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CopyServerlessCacheSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `CopySnapshot(CopySnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CopySnapshotError>> CopySnapshotAsResult(CopySnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CopySnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DecreaseNodeGroupsInGlobalReplicationGroup(DecreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DecreaseNodeGroupsInGlobalReplicationGroupError>> DecreaseNodeGroupsInGlobalReplicationGroupAsResult(DecreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DecreaseNodeGroupsInGlobalReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DecreaseReplicaCount(DecreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DecreaseReplicaCountError>> DecreaseReplicaCountAsResult(DecreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DecreaseReplicaCountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DeleteReplicationGroup(DeleteReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteReplicationGroupError>> DeleteReplicationGroupAsResult(DeleteReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeCacheEngineVersions(DescribeCacheEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeCacheEngineVersionsAsResult(DescribeCacheEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -130,6 +138,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeCacheParameters(DescribeCacheParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCacheParametersError>> DescribeCacheParametersAsResult(DescribeCacheParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCacheParametersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +154,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeEngineDefaultParameters(DescribeEngineDefaultParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEngineDefaultParametersError>> DescribeEngineDefaultParametersAsResult(DescribeEngineDefaultParametersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEngineDefaultParametersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +170,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeEvents(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventsError>> DescribeEventsAsResult(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -175,6 +186,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeReservedCacheNodes(DescribeReservedCacheNodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReservedCacheNodesError>> DescribeReservedCacheNodesAsResult(DescribeReservedCacheNodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReservedCacheNodesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -190,6 +202,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeReservedCacheNodesOfferings(DescribeReservedCacheNodesOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReservedCacheNodesOfferingsError>> DescribeReservedCacheNodesOfferingsAsResult(DescribeReservedCacheNodesOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReservedCacheNodesOfferingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -205,6 +218,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `DescribeServiceUpdates(DescribeServiceUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeServiceUpdatesError>> DescribeServiceUpdatesAsResult(DescribeServiceUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeServiceUpdatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -220,6 +234,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `FailoverGlobalReplicationGroup(FailoverGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, FailoverGlobalReplicationGroupError>> FailoverGlobalReplicationGroupAsResult(FailoverGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<FailoverGlobalReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -235,6 +250,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `IncreaseNodeGroupsInGlobalReplicationGroup(IncreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, IncreaseNodeGroupsInGlobalReplicationGroupError>> IncreaseNodeGroupsInGlobalReplicationGroupAsResult(IncreaseNodeGroupsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<IncreaseNodeGroupsInGlobalReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -250,6 +266,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `IncreaseReplicaCount(IncreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, IncreaseReplicaCountError>> IncreaseReplicaCountAsResult(IncreaseReplicaCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<IncreaseReplicaCountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -265,6 +282,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `ListAllowedNodeTypeModifications(ListAllowedNodeTypeModificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAllowedNodeTypeModificationsError>> ListAllowedNodeTypeModificationsAsResult(ListAllowedNodeTypeModificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAllowedNodeTypeModificationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -280,6 +298,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `ModifyCacheCluster(ModifyCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyCacheClusterError>> ModifyCacheClusterAsResult(ModifyCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyCacheClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -295,6 +314,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `ModifyReplicationGroup(ModifyReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyReplicationGroupError>> ModifyReplicationGroupAsResult(ModifyReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -310,6 +330,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `ModifyReplicationGroupShardConfiguration(ModifyReplicationGroupShardConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyReplicationGroupShardConfigurationError>> ModifyReplicationGroupShardConfigurationAsResult(ModifyReplicationGroupShardConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyReplicationGroupShardConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -325,6 +346,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `PrepareMigration(PrepareMigrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PrepareMigrationError>> PrepareMigrationAsResult(PrepareMigrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PrepareMigrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -340,6 +362,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `PurchaseReservedCacheNodesOffering(PurchaseReservedCacheNodesOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PurchaseReservedCacheNodesOfferingError>> PurchaseReservedCacheNodesOfferingAsResult(PurchaseReservedCacheNodesOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PurchaseReservedCacheNodesOfferingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -355,6 +378,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `RebalanceSlotsInGlobalReplicationGroup(RebalanceSlotsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RebalanceSlotsInGlobalReplicationGroupError>> RebalanceSlotsInGlobalReplicationGroupAsResult(RebalanceSlotsInGlobalReplicationGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RebalanceSlotsInGlobalReplicationGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -370,6 +394,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `RebootCacheCluster(RebootCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RebootCacheClusterError>> RebootCacheClusterAsResult(RebootCacheClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RebootCacheClusterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -385,6 +410,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `RevokeCacheSecurityGroupIngress(RevokeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RevokeCacheSecurityGroupIngressError>> RevokeCacheSecurityGroupIngressAsResult(RevokeCacheSecurityGroupIngressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeCacheSecurityGroupIngressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -400,6 +426,7 @@ Accessor: `client.Operations` · Source: `src/AmazonElasticache/Api/Operations.c
 - **Signature**: `TestFailover(TestFailoverRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TestFailoverError>> TestFailoverAsResult(TestFailoverRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TestFailoverError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

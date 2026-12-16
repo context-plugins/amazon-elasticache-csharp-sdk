@@ -53,6 +53,32 @@ public sealed class UpdateActionApi
             cancellationToken);
 
     /// <summary>
+    /// Batch Apply Update Action
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="BatchApplyUpdateActionError"/> instance.</returns>
+    /// <remarks>
+    /// Apply the service update. For more information on service updates and applying them, see Applying Service Updates.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, BatchApplyUpdateActionError>> BatchApplyUpdateActionAsResult(BatchApplyUpdateActionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=BatchApplyUpdateAction"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            BatchApplyUpdateActionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Batch Stop Update Action
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -80,6 +106,32 @@ public sealed class UpdateActionApi
             cancellationToken);
 
     /// <summary>
+    /// Batch Stop Update Action
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="BatchStopUpdateActionError"/> instance.</returns>
+    /// <remarks>
+    /// Stop the service update. For more information on service updates and stopping them, see Stopping Service Updates.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, BatchStopUpdateActionError>> BatchStopUpdateActionAsResult(BatchStopUpdateActionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=BatchStopUpdateAction"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            BatchStopUpdateActionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Update Actions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +146,32 @@ public sealed class UpdateActionApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DescribeUpdateActions"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormUrlEncodedRequest.Create(new Param("body", request.Body)),
+            VoidResponse.Instance,
+            DescribeUpdateActionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Update Actions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeUpdateActionsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns details of the update actions
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeUpdateActionsError>> DescribeUpdateActionsAsResult(DescribeUpdateActionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DescribeUpdateActions"),
             [],
             [],

@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionCreateUserGroupRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "CreateUserGroup";
+    public string Action { get; private init; } = "CreateUserGroup";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The ID of the user group. This value is stored as a lowercase string.

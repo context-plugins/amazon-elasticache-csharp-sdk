@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionModifyReplicationGroupShardConfigurationRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyReplicationGroupShardConfiguration";
+    public string Action { get; private init; } = "ModifyReplicationGroupShardConfiguration";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The name of the Valkey or Redis OSS (cluster mode enabled) cluster (replication group) on which the shards are to be configured.

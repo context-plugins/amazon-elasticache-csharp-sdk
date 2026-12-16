@@ -12,6 +12,7 @@ Accessor: `client.CacheSecurityGroupApi` · Source: `src/AmazonElasticache/Api/C
 - **Signature**: `CreateCacheSecurityGroup(CreateCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateCacheSecurityGroupError>> CreateCacheSecurityGroupAsResult(CreateCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCacheSecurityGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.CacheSecurityGroupApi` · Source: `src/AmazonElasticache/Api/C
 - **Signature**: `DeleteCacheSecurityGroup(DeleteCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCacheSecurityGroupError>> DeleteCacheSecurityGroupAsResult(DeleteCacheSecurityGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCacheSecurityGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.CacheSecurityGroupApi` · Source: `src/AmazonElasticache/Api/C
 - **Signature**: `DescribeCacheSecurityGroups(DescribeCacheSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCacheSecurityGroupsError>> DescribeCacheSecurityGroupsAsResult(DescribeCacheSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCacheSecurityGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

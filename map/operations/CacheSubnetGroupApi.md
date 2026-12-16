@@ -12,6 +12,7 @@ Accessor: `client.CacheSubnetGroupApi` · Source: `src/AmazonElasticache/Api/Cac
 - **Signature**: `CreateCacheSubnetGroup(CreateCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateCacheSubnetGroupError>> CreateCacheSubnetGroupAsResult(CreateCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCacheSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.CacheSubnetGroupApi` · Source: `src/AmazonElasticache/Api/Cac
 - **Signature**: `DeleteCacheSubnetGroup(DeleteCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCacheSubnetGroupError>> DeleteCacheSubnetGroupAsResult(DeleteCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCacheSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.CacheSubnetGroupApi` · Source: `src/AmazonElasticache/Api/Cac
 - **Signature**: `DescribeCacheSubnetGroups(DescribeCacheSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCacheSubnetGroupsError>> DescribeCacheSubnetGroupsAsResult(DescribeCacheSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCacheSubnetGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.CacheSubnetGroupApi` · Source: `src/AmazonElasticache/Api/Cac
 - **Signature**: `ModifyCacheSubnetGroup(ModifyCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyCacheSubnetGroupError>> ModifyCacheSubnetGroupAsResult(ModifyCacheSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyCacheSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

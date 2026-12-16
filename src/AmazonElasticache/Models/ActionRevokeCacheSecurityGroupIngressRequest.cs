@@ -6,11 +6,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionRevokeCacheSecurityGroupIngressRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "RevokeCacheSecurityGroupIngress";
+    public string Action { get; private init; } = "RevokeCacheSecurityGroupIngress";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The name of the cache security group to revoke ingress from.

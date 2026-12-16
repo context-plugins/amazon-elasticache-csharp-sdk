@@ -8,11 +8,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionModifyServerlessCacheRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "ModifyServerlessCache";
+    public string Action { get; private init; } = "ModifyServerlessCache";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// User-provided identifier for the serverless cache to be modified.

@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeReservedCacheNodesOfferingsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeReservedCacheNodesOfferings";
+    public string Action { get; private init; } = "DescribeReservedCacheNodesOfferings";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The offering identifier filter value. Use this parameter to show only the available offering that matches the specified reservation identifier. Example: 438012d3-4052-4cc7-b2e3-8d3372e0e706

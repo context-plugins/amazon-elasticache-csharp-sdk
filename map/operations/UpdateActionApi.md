@@ -12,6 +12,7 @@ Accessor: `client.UpdateActionApi` · Source: `src/AmazonElasticache/Api/UpdateA
 - **Signature**: `BatchApplyUpdateAction(BatchApplyUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchApplyUpdateActionError>> BatchApplyUpdateActionAsResult(BatchApplyUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchApplyUpdateActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.UpdateActionApi` · Source: `src/AmazonElasticache/Api/UpdateA
 - **Signature**: `BatchStopUpdateAction(BatchStopUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchStopUpdateActionError>> BatchStopUpdateActionAsResult(BatchStopUpdateActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchStopUpdateActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.UpdateActionApi` · Source: `src/AmazonElasticache/Api/UpdateA
 - **Signature**: `DescribeUpdateActions(DescribeUpdateActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeUpdateActionsError>> DescribeUpdateActionsAsResult(DescribeUpdateActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeUpdateActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

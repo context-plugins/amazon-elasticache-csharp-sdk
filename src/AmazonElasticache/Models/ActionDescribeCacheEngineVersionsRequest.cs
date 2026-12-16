@@ -5,11 +5,13 @@ namespace AmazonElasticache.Models;
 
 public record ActionDescribeCacheEngineVersionsRequest
 {
+    [JsonInclude]
     [JsonPropertyName("Action")]
-    public string Action { get; } = "DescribeCacheEngineVersions";
+    public string Action { get; private init; } = "DescribeCacheEngineVersions";
 
+    [JsonInclude]
     [JsonPropertyName("Version")]
-    public string Version { get; } = "2015-02-02";
+    public string Version { get; private init; } = "2015-02-02";
 
     /// <summary>
     /// The cache engine to return. Valid values: memcached | redis
